@@ -43,3 +43,19 @@ test('volume includes only completed sets with positive weight and reps',()=>{
   ]}]};
   assert.equal(model.completedVolume(workout),240);
 });
+
+test('basal estimate selects Schofield for ages 10 to 18 and Mifflin-St Jeor for adults',()=>{
+  assert.equal(model.basalCalories(60,'male',16,170),1719);
+  assert.equal(model.basalCalories(60,'female',16,170),1496);
+  assert.equal(model.basalCalories(60,'male',30,170),1518);
+  assert.equal(model.basalCalories(60,'female',30,170),1352);
+  assert.equal(model.basalCalories(60,'female',9,170),null);
+  assert.equal(model.basalCalories(60,'female',19,''),null);
+  assert.equal(model.basalCalories(60,'female','',170),null);
+});
+
+test('daily calories add non-negative recorded active calories to basal estimate',()=>{
+  assert.equal(model.dayCalories(1500,420),1920);
+  assert.equal(model.dayCalories(1500,-10),1500);
+  assert.equal(model.dayCalories(null,420),null);
+});
