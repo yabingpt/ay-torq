@@ -17,5 +17,7 @@
     return updated;
   }
   function completedVolume(workout){return (workout?.exercises||[]).reduce((total,e)=>total+(e.sets||[]).filter(s=>s.done&&Number.isFinite(Number(s.weight))&&Number(s.weight)>0&&Number.isFinite(Number(s.reps))&&Number(s.reps)>0).reduce((sum,s)=>sum+Number(s.weight)*Number(s.reps),0),0)}
-  return {exerciseKey,exerciseSyncId,syncExercisePlan,completedVolume};
+  function adolescentBmr(weight,sex){const w=Number(weight);if(!Number.isFinite(w)||w<=0)return null;return Math.round((sex==='male'?17.686*w+658.2:13.384*w+692.6));}
+  function dayCalories(bmr,active){const basal=Number(bmr),exercise=Number(active)||0;return Number.isFinite(basal)&&basal>0?Math.round(basal+Math.max(0,exercise)):null;}
+  return {exerciseKey,exerciseSyncId,syncExercisePlan,completedVolume,adolescentBmr,dayCalories};
 });

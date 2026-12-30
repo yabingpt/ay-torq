@@ -25,14 +25,18 @@ Abre `http://localhost:8000`. También puedes servir esta carpeta con cualquier 
 - Plan semanal de lunes a domingo con un máximo de una rutina por día.
 - Rutinas y ejercicios editables, con reordenamiento, series planificadas individuales, carga y notas permanentes. Puedes añadir y quitar series concretas sin cambiar el número de series de otras rutinas.
 - Sincronización de ejercicios repetidos por identidad estable: peso y repeticiones, solo peso o independiente. Los nombres coincidentes se vinculan de forma conservadora; los demás se pueden vincular manualmente. Los registros reales de una sesión no cambian el plan ni el historial anterior.
-- Registro de peso, repeticiones y estado por serie durante una sesión. Los borradores se guardan automáticamente y cada sesión guardada conserva una copia de lo ejecutado.
-- Estimación de duración basada en 1 minuto por serie y unos 3 minutos de descanso entre series; se muestra antes de iniciar y durante la rutina. El historial conserva también la duración real de la sesión.
+- Registro de peso, repeticiones, RIR y estado por serie durante una sesión. Los borradores se guardan automáticamente y cada sesión guardada conserva una copia de lo ejecutado.
+- Últimos peso, repeticiones y RIR completados precargados por ejercicio y serie al iniciar una nueva sesión. El registro se guarda en cada cambio y la sesión conserva sus valores históricos.
 - Confirmación antes de descartar un entrenamiento en curso.
 - Historial con una copia inmutable del entrenamiento guardado; cambiar la rutina no reescribe sesiones previas.
 - Borrado de una sesión individual, de un día o de una semana, con confirmación y resumen del número de registros afectados.
 - Pestaña Progresión con filtros de periodo, ejercicio, rutina, métrica y agrupación; calcula peso máximo, repeticiones y volumen solo a partir de series completadas.
 - Historial con volumen por sesión calculado como peso × repeticiones en series completadas válidas.
 - Copia de seguridad JSON, restauración con advertencia y respaldo local del formato anterior antes de la primera ampliación de datos. Uso sin conexión después de la primera carga.
+- Rutina inicial basada en las capturas: Torso pecho (lunes), Pierna Qds (miércoles), Torso Espalda (jueves) y Pierna Gluteo (sábado).
+- Perfil con cálculo basal orientativo para 10–18 años mediante ecuaciones Schofield; guarda edad, peso, estatura y sexo biológico. La ecuación usada depende del sexo y el peso.
+- Suma diaria del basal estimado con las calorías activas introducidas por el usuario.
+- Documento de rutinas en Perfil, con opción para imprimir o guardar como PDF.
 - Diseño adaptable y navegación adecuada para móvil.
 
 ## Datos, privacidad y sincronización
