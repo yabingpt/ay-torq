@@ -34,8 +34,8 @@ Abre `http://localhost:8000`. También puedes servir esta carpeta con cualquier 
 - Historial con volumen por sesión calculado como peso × repeticiones en series completadas válidas.
 - Copia de seguridad JSON, restauración con advertencia y respaldo local del formato anterior antes de la primera ampliación de datos. Uso sin conexión después de la primera carga.
 - Rutina inicial basada en las capturas: Torso pecho (lunes), Pierna Qds (miércoles), Torso Espalda (jueves) y Pierna Gluteo (sábado).
-- Perfil con cálculo basal orientativo para 10–18 años mediante ecuaciones Schofield; guarda edad, peso, estatura y sexo biológico. La ecuación usada depende del sexo y el peso.
-- Suma diaria del basal estimado con las calorías activas introducidas por el usuario.
+- Perfil con cálculo basal orientativo: Schofield para 10–18 años y Mifflin–St Jeor desde 19 años; guarda edad, peso, estatura y sexo biológico. El cálculo adulto requiere peso, edad, estatura y sexo.
+- Suma diaria del basal estimado con las calorías activas introducidas por el usuario; es un subtotal parcial y no representa el gasto energético total diario.
 - Documento de rutinas en Perfil, con opción para imprimir o guardar como PDF.
 - Diseño adaptable y navegación adecuada para móvil.
 
@@ -65,4 +65,4 @@ Para actualizarla, edita los archivos de este repositorio y publica los cambios 
 
 ## Diseño
 
-La interfaz adapta la referencia proporcionada: fondo casi negro, paneles grafito, bordes finos, acento rojo, títulos condensados, controles compactos de registro y barra inferior fija. La marca AY TORQ usa una “T” geométrica como alusión sutil al torque. Los ejemplos de entrenamiento no están precargados; el estado inicial está vacío.
+La interfaz adapta la referencia proporcionada: fondo casi negro, paneles grafito, bordes finos, acento rojo, títulos condensados, controles compactos de registro y barra inferior fija. La marca AY TORQ usa una “T” geométrica como alusión sutil al torque. Si una instalación anterior guardó un espacio vacío, la app recupera estas cuatro rutinas sin reemplazar historial, borradores ni rutinas que ya existan.

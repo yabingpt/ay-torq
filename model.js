@@ -17,7 +17,7 @@
     return updated;
   }
   function completedVolume(workout){return (workout?.exercises||[]).reduce((total,e)=>total+(e.sets||[]).filter(s=>s.done&&Number.isFinite(Number(s.weight))&&Number(s.weight)>0&&Number.isFinite(Number(s.reps))&&Number(s.reps)>0).reduce((sum,s)=>sum+Number(s.weight)*Number(s.reps),0),0)}
-  function adolescentBmr(weight,sex){const w=Number(weight);if(!Number.isFinite(w)||w<=0)return null;return Math.round((sex==='male'?17.686*w+658.2:13.384*w+692.6));}
+  function basalCalories(weight,sex,age,height){const w=Number(weight),years=Number(age),cm=Number(height);if(!Number.isFinite(w)||w<=0||!Number.isInteger(years)||years<10||years>120||!['male','female'].includes(sex))return null;if(years<=18)return Math.round(sex==='male'?17.686*w+658.2:13.384*w+692.6);if(!Number.isFinite(cm)||cm<50)return null;return Math.round(10*w+6.25*cm-5*years+(sex==='male'?5:-161));}
   function dayCalories(bmr,active){const basal=Number(bmr),exercise=Number(active)||0;return Number.isFinite(basal)&&basal>0?Math.round(basal+Math.max(0,exercise)):null;}
-  return {exerciseKey,exerciseSyncId,syncExercisePlan,completedVolume,adolescentBmr,dayCalories};
+  return {exerciseKey,exerciseSyncId,syncExercisePlan,completedVolume,basalCalories,dayCalories};
 });
